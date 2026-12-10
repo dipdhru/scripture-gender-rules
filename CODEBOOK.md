@@ -1,6 +1,8 @@
 # Codebook: tagging rules and gender
 
-`tag_rules.py` reads `data/religious_texts.csv` and writes `data/rules_tagged.csv` (one row per unit) and `data/validation_sample.csv` (140 rows for hand-checking). Every tag comes from a visible keyword pattern in the script. This is a **baseline**: its accuracy is measured below and isn't good enough yet to publish final numbers.
+> **Scope (2026-12-10):** results now cover Christianity, Islam and Judaism only (`scope.py`, `ROADMAP.md`). Sections below that mention other religions are kept as a record of how their codes were made; those codes stay in `data/coding/` for when the traditions return.
+
+`tag_rules.py` reads `data/religious_texts.csv` and writes `data/rules_tagged.csv` (one row per unit) and `data/validation_sample.csv` (20 rows per in-scope religion for hand-checking). Every tag comes from a visible keyword pattern in the script. This is a **baseline**: its accuracy is measured below and isn't good enough yet to publish final numbers.
 
 ## Unit
 
@@ -44,7 +46,7 @@ One verse, rule or paragraph, except the Buddhist Pātimokkha. There, each rule 
 
 ## Hand coding (2026-11-07)
 
-All 1,787 gender-relevant units outside Buddhism were read and coded by hand (Claude, one coder). Codes are in `data/coding/codes_*.txt`, and `summarize_codes.py` merges them into `data/coded_rules.csv` and `data/results_summary.csv`.
+All 1,789 gender-relevant units outside Buddhism were read and coded by hand (Claude, one coder). Codes are in `data/coding/codes_*.txt`, and `summarize_codes.py` merges them into `data/coded_rules.csv` and `data/results_summary.csv`.
 
 | Position | Meaning | Values |
 |---|---|---|
@@ -75,6 +77,17 @@ An independent second coder (a separate Claude agent with no access to the first
 
 κ above 0.8 is usually read as strong agreement, and 0.6–0.8 as substantial.
 
+**On the three in-scope texts (2026-12-10).** `compare_coders.py` now compares only units from religions in scope: 95 units (35 Bible, 30 Quran, 30 Torah).
+
+| Code position | Agreement | Cohen's κ |
+|---|---:|---:|
+| Is it a rule? | 97% | 0.93 |
+| Whose conduct it governs | 92% | 0.88 |
+| Effect on women | 92% | 0.88 |
+| Effect on men | 86% | 0.80 |
+
+Exact match per text: Bible 91%, Torah 80%, Quran 70%.
+
 **The fix:** coder 1 had coded every Jain "a monk or a nun…" rule as a shared restriction. Permissions ("…may accept…") are shared rights (`1BPP`). Twenty Jain rules whose main clause is a permission were recoded. The "after" column is slightly flattering, because this fix was found by looking at the disagreements.
 
 **Remaining disagreements are judgement calls, left as coded:**
@@ -94,7 +107,17 @@ Effect on the hand coding. Units are matched by chapter:verse, because Manusmrit
 
 Manusmriti changed from 330 to 331 rules, men-only from 163 to 165, everyone from 127 to 126, and restricts-women from 75 to 74. None of the changed units are in the second coder's sample, so κ is unchanged.
 
-**Known limitation:** about 53 Manusmriti rows also contain the following verse, because the OCR split its number ("1 79."). This problem predates this cleanup.
+## Manusmriti merged verses split (2026-12-10)
+
+The OCR often breaks a verse number ("1 79.", "10 1.", "1 1 6."), so the parser had added that verse to the end of the one before it. `build_dataset.py` now splits a verse at a marker only if two things hold: the marker is the **next** number in sequence, and that number is missing from the data. A stray number in the text therefore cannot cause a split. Markers followed by an all-caps page header ("171. HOUSEHOLDER") are skipped. This recovered 98 verses (2,501 → 2,599, about 97% of Bühler's 2,684). No verses were lost, and the other six texts are unchanged. 87 verse numbers are still missing, because the scan dropped them entirely. Three remaining markers are page headers and one is a footnote scrap; all four are correctly left unsplit.
+
+Effect on the hand coding, matched by chapter:verse:
+- **Codes moved with their content (11 pairs).** When splitting moved a verse's gendered content into the newly separated verse, the original code moved with it: 3.5→3.6 `1MNR`, 3.115→3.116 `1MPR`, 3.129→3.130 `1GNN`, 3.273→3.274 `0`, 5.80→5.81 `1GNN`, 5.100→5.101 `1MNR`, 5.138→5.139 `1GNN`, 9.100→9.101 `1MPR`, 9.149→9.150 `1GNN`, 9.169→9.170 `1GNN`, 9.171→9.172 `0`. The earlier verses no longer pass the keyword filter. Unit 215 (5.80) is in the second coder's sample, so that unit was kept and now points to 5.81, the content both coders had coded `1GNN`. κ is unchanged.
+- **New judgements:** 4.180 `1MNR` ("let him not have quarrels with … his mother, … his wife, … his daughter", the content behind the earlier 4.178 recode), 7.150 `1MRN` (as 7.149), 9.81 `1WRP` (as 9.80), 9.135 `1MNP`, 11.174 `1MNR` (as 11.173 and 11.175).
+- **Removed:** 2.149 `1MNR`, 4.238 `1GNN` and 8.116 `0`. Once split, they no longer pass the filter.
+- **Unchanged:** the 13 coded verses that only lost the following verse's text (for example 9.80 `1WRP`). Their codes fit their own text.
+
+Manusmriti changed from 331 to 334 rules, women-only from 34 to 35, men-only from 165 to 168, everyone from 126 to 125, and restricts-women from 74 to 76. The new codes are in `codes_2164_hindu_split.txt`.
 
 ## Recommended next step
 

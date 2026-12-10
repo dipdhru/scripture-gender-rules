@@ -16,6 +16,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from scope import ACTIVE
+
 ROOT = Path(__file__).resolve().parent
 CODING = ROOT / "data" / "coding"
 POSITIONS = ["is_rule", "governs", "effect_on_women", "effect_on_men"]
@@ -62,7 +64,7 @@ def main(path):
 
     rows = []
     for uid, idx in sorted(key.items()):
-        if uid in c2 and uid not in bad:
+        if uid in c2 and uid not in bad and units[idx]["religion"] in ACTIVE:
             u = units[idx]
             rows.append({"uid": uid, "idx": idx, "religion": u["religion"],
                          "coder1": c1[idx], "coder2": c2[uid], "text": " ".join(u["text"].split())[:300]})

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the data works: collecting, combining and checking the Abrahamic texts</title>
+<style>
+  :root {
+    --ink: #1f2328; --muted: #59636e; --line: #d8dee4; --bg: #ffffff; --soft: #f6f8fa;
+    --accent: #0b5cad; --ok: #1a7f37; --warn: #9a6700; --bad: #b42318;
+    --ok-bg: #e9f7ee; --warn-bg: #fff6dd; --bad-bg: #fdecea; --hl: #fff1a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e6edf3; --muted:#9aa4ae; --line:#30363d; --bg:#0d1117; --soft:#161b22;
+            --accent:#58a6ff; --ok:#3fb950; --warn:#d29922; --bad:#f85149;
+            --ok-bg:#12261a; --warn-bg:#2b2410; --bad-bg:#2d1416; --hl:#5a4a00; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 22px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.45rem; margin: 56px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.1rem; margin: 30px 0 6px; }
+  p, li { max-width: 72ch; }
+  .lede { color: var(--muted); font-size: 1.08rem; margin-top: 0; }
+  .step { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .06em;
+          text-transform: uppercase; color: var(--accent); }
+  nav.toc { background: var(--soft); border: 1px solid var(--line); border-radius: 10px;
+            padding: 14px 20px; margin: 26px 0; }
+  nav.toc ol { margin: 6px 0 0; padding-left: 22px; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0 6px; font-size: .94rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  code { font: .88em/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+         background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 18px 0; }
+  .flow .box { flex: 1 1 140px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+               background: var(--soft); font-size: .9rem; }
+  .flow .box b { display: block; font-size: .95rem; margin-bottom: 2px; }
+  .flow .arrow { align-self: center; color: var(--muted); font-size: 1.3rem; }
+  .flow .box.here { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 14px 0; }
+  .card.ok { background: var(--ok-bg); border-color: transparent; }
+  .card.warn { background: var(--warn-bg); border-color: transparent; }
+  .card.bad { background: var(--bad-bg); border-color: transparent; }
+  .card .label { font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .card.ok .label { color: var(--ok); } .card.warn .label { color: var(--warn); } .card.bad .label { color: var(--bad); }
+  .scan { font: .86rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap;
+          background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 10px 0; }
+  .scan .fn { color: var(--bad); } .scan .num { background: var(--hl); border-radius: 3px; }
+  .scan .hdr { color: var(--warn); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+  .verse-strip { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+  .verse-strip span { min-width: 42px; text-align: center; padding: 4px 6px; border-radius: 6px;
+                      font: .82rem ui-monospace, Menlo, monospace; border: 1px solid var(--line); }
+  .verse-strip .have { background: var(--ok-bg); }
+  .verse-strip .gap { background: var(--bad-bg); border-style: dashed; color: var(--bad); }
+  .verse-strip .fixed { background: var(--warn-bg); }
+  .key { font-size: .85rem; color: var(--muted); }
+  .placeholder { border: 2px dashed var(--line); border-radius: 10px; padding: 26px; text-align: center; color: var(--muted); }
+  footer { margin-top: 60px; font-size: .85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<span class="step">Project guide</span>
+<h1>How the data works</h1>
+<p class="lede">This project counts the rules in the Bible, the Quran and the Torah that apply specifically to men or to women. Before anything can be counted, the texts have to be downloaded, cut into small pieces, combined into one table, and checked. This page explains those steps in plain language, using real examples from the data.</p>
+<p class="key">Current scope: Christianity, Islam and Judaism. Other traditions are planned in <code>ROADMAP.md</code>.</p>
+
+<nav class="toc">
+  <b>On this page</b>
+  <ol>
+    <li><a href="#getting">How we get the religious texts</a></li>
+    <li><a href="#merging">How the texts are cut up and combined</a></li>
+    <li><a href="#checking">How we check the result and find gaps</a></li>
+    <li><a href="#working">The working</a></li>
+  </ol>
+</nav>
+
+<div class="flow">
+  <div class="box here"><b>1. Download</b>three public sources</div><div class="arrow">→</div>
+  <div class="box here"><b>2. Combine</b>one row per verse, same columns</div><div class="arrow">→</div>
+  <div class="box here"><b>3. Check</b>counts, gaps, cross-checks</div><div class="arrow">→</div>
+  <div class="box"><b>4. Tag &amp; code</b>find and code the rules</div>
+</div>
+
+<h2 id="getting">1. How we get the religious texts</h2>
+<p><code>build_dataset.py</code> has one small "reader" function per religion. Each reader downloads its text from a public website and hands back the verses one at a time.</p>
+
+<table>
+  <tr><th>Religion</th><th>Text</th><th>Translation</th><th>Where it comes from</th><th>Format</th><th class="n">Rows</th></tr>
+  <tr><td>Christianity</td><td>Bible (Old + New Testament)</td><td>King James Version, 1611</td><td>github.com/thiagobodruk/bible</td><td>one JSON file</td><td class="n">31,102</td></tr>
+  <tr><td>Islam</td><td>Quran</td><td>Pickthall, 1930</td><td>api.alquran.cloud</td><td>one JSON file</td><td class="n">6,236</td></tr>
+  <tr><td>Judaism</td><td>Torah (Genesis–Deuteronomy)</td><td>JPS, 1917</td><td>sefaria.org API</td><td>187 JSON files, one per chapter</td><td class="n">5,846</td></tr>
+  <tr><th colspan="5">Total</th><th class="n">43,184</th></tr>
+</table>
+
+<h3>Downloaded once, then reused</h3>
+<p>The first run saves every download in <code>data/raw/</code> (for example <code>data/raw/judaism/Genesis.1.json</code>). Later runs read those saved files instead of the internet, so the dataset comes out the same every time, even if a website changes or goes offline.</p>
+
+<h3>Why these sources are easy to work with</h3>
+<p>All three come as <b>structured data</b>: the website has already split the text into books, chapters and verses. We never have to guess where a verse starts or ends. That is the main difference from the scanned books used in earlier versions of the project, where verse numbers had to be read out of OCR text.</p>
+<div class="two">
+  <div class="card ok"><div class="label">Structured (what we use)</div>
+  <div class="scan">{"number": 4, "englishName": "An-Nisa",
+ "ayahs": [{"numberInSurah": 4,
+   "text": "And give unto the women (whom ye
+            marry) free gift of their marriage
+            portions; ..."}]}</div>
+  The surah and ayah numbers come with the text.</div>
+  <div class="card warn"><div class="label">Small things still to clean</div>
+  <ul>
+    <li><b>KJV:</b> words the translators added are marked <code>{like this}</code>. We drop the braces and keep the words.</li>
+    <li><b>Sefaria:</b> verses contain HTML and translator footnotes. We remove the footnotes first, then the tags.</li>
+    <li><b>All:</b> extra spaces and HTML codes such as <code>&amp;amp;</code> are tidied by <code>clean()</code>.</li>
+  </ul></div>
+</div>
+
+<h2 id="merging">2. How the texts are cut up and combined</h2>
+<p>Every reader returns rows with <b>the same columns</b>, so the three texts can be stacked into one table, <code>data/religious_texts.csv</code>:</p>
+<table>
+  <tr><th>Column</th><th>Bible example</th><th>Quran example</th><th>Torah example</th></tr>
+  <tr><td><code>id</code></td><td>CHR-000001</td><td>ISL-000001</td><td>JUD-000001</td></tr>
+  <tr><td><code>book</code></td><td>Genesis</td><td>1. Al-Faatiha</td><td>Genesis</td></tr>
+  <tr><td><code>chapter</code> / <code>verse</code></td><td>chapter / verse</td><td>surah no. / ayah</td><td>chapter / verse</td></tr>
+  <tr><td><code>section</code></td><td>Old / New Testament</td><td>(empty)</td><td>(empty)</td></tr>
+  <tr><td>also</td><td colspan="3"><code>religion</code>, <code>text_name</code>, <code>translation</code>, <code>text</code>, <code>source_url</code>, <code>license</code></td></tr>
+</table>
+
+<h3>The basic unit: one verse</h3>
+<p>Every row is one verse (or ayah). Nothing is merged or split, because the sources already number every verse. The <code>id</code> is the religion's first three letters plus a running number. It is assigned within each religion, so adding or removing another religion never changes these IDs. The hand codes stay attached to the right verse.</p>
+
+<h3>Choosing the religions: <code>scope.py</code></h3>
+<p>One line decides which readers run: <code>ACTIVE = ["Christianity", "Islam", "Judaism"]</code>. The readers for the other traditions are still in <code>build_dataset.py</code> for the roadmap, but they are skipped.</p>
+
+<h3>Same law, two translations</h3>
+<p>The Torah's five books are also the first five books of the Bible. So the Bible and the Torah share the same laws in two translations (KJV and JPS), and the two are kept apart on purpose. Results are reported for each scripture as its own tradition reads it. That is why the Bible is split into Old and New Testament.</p>
+
+<h2 id="checking">3. How we check the result and find gaps</h2>
+
+<h3>Check A: is anything broken?</h3>
+<table>
+  <tr><th>Check</th><th class="n">Bible</th><th class="n">Quran</th><th class="n">Torah</th></tr>
+  <tr><td>Rows</td><td class="n">31,102</td><td class="n">6,236</td><td class="n">5,846</td></tr>
+  <tr><td>Books / surahs</td><td class="n">66</td><td class="n">114</td><td class="n">5</td></tr>
+  <tr><td>Chapters</td><td class="n">1,189</td><td class="n">114</td><td class="n">187</td></tr>
+  <tr><td>Empty texts</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+  <tr><td>Duplicate verse references</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+  <tr><td>Leftover HTML or braces</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+</table>
+<div class="card ok"><div class="label">Matches the known totals</div>
+31,102 verses is the standard KJV count, and 6,236 ayahs is the standard count of the Quran. The traditional Hebrew Torah count is 5,845; the 1917 JPS English edition numbers its verses slightly differently.</div>
+
+<h3>Check B: does anything look strange?</h3>
+<p>Very short or very long rows often reveal a parsing mistake. Here they are all real verses:</p>
+<table>
+  <tr><th></th><th>Shortest</th><th>Longest</th></tr>
+  <tr><td>Bible</td><td>John 11:35, "Jesus wept." (11 characters)</td><td>Esther 8:9 (529)</td></tr>
+  <tr><td>Quran</td><td>20:1, "Ta. Ha." (7)</td><td>2:282, the debt-contract verse (1,413)</td></tr>
+  <tr><td>Torah</td><td>Genesis 26:6, "And Isaac dwelt in Gerar." (25)</td><td>Deuteronomy 13:6 (357)</td></tr>
+</table>
+
+<h3>Check C: do the steps agree with each other?</h3>
+<p>Each stage should only ever narrow down the one before it:</p>
+<div class="flow">
+  <div class="box"><b>43,184</b>verses</div><div class="arrow">→</div>
+  <div class="box"><b>4,623</b>tagged as possible rules</div><div class="arrow">→</div>
+  <div class="box"><b>1,123</b>also mention a gender</div><div class="arrow">→</div>
+  <div class="box"><b>1,123</b>read and coded by hand</div><div class="arrow">→</div>
+  <div class="box here"><b>610</b>confirmed gendered rules</div>
+</div>
+<p>Every candidate has a hand code (723 Bible, 67 Quran, 333 Torah), and every hand code points to a verse whose text still matches the dataset.</p>
+
+<h3>Check D: finding gaps in the verse numbers</h3>
+<p>Within every chapter, the verse numbers must run 1, 2, 3 … with nothing missing. A gap would mean a verse was lost during download or cleaning.</p>
+<div class="verse-strip"><span class="have">1</span><span class="have">2</span><span class="have">3</span><span class="have">4</span><span class="have">5</span><span class="gap">6?</span><span class="have">7</span></div>
+<p class="key">Green: verse present. Red dashed: a gap would look like this.</p>
+<div class="card ok"><div class="label">Result</div>No gaps in any of the 1,490 chapters.</div>
+
+<h3>Check E: the same law in two translations</h3>
+<p>Because the Torah and the start of the Bible hold the same laws, the two codings can be compared. Where the same verse reference was coded in both, <b>215 out of 215 have the identical code</b>. This shows the coding is consistent across translations.</p>
+<div class="card warn"><div class="label">A trap this check exposed: verse numbering</div>
+The KJV and JPS number some verses differently. In 20 chapters they don't even have the same number of verses. For example, the KJV's Deuteronomy 22:30 is the JPS's Deuteronomy 23:1, and Exodus 8 has 32 verses in KJV but 28 in JPS. So "Exodus 8:5" is not always the same sentence in both. Comparisons between the two must match by text, not by number.</div>
+
+<h3>The gaps that remain</h3>
+<p>There are no missing verses. The remaining gaps are about what the project chose to cover:</p>
+<ul>
+  <li><b>Only rules that name a gender</b> are coded. Most rules in all three texts use "he" as a default and name no gender.</li>
+  <li><b>One core text per religion.</b> The Hadith and the Talmud contain far more gender rules.</li>
+  <li><b>Old translations.</b> English wording ("man", "he") doesn't always match the Hebrew, Greek or Arabic.</li>
+</ul>
+
+<h2 id="working">4. The working</h2>
+<div class="placeholder">Coming next.</div>
+
+<footer>Figures computed from <code>data/religious_texts.csv</code>, <code>data/rules_tagged.csv</code>, <code>data/coding/to_code.csv</code> and <code>data/coded_rules.csv</code> on 2026-12-10.</footer>
+</main>
+</body>
+</html>

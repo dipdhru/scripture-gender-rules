@@ -4,6 +4,7 @@ Usage:  python3 summarize_codes.py
 Input:  data/coding/to_code.csv, data/coding/codes_*.txt, data/rules_tagged.csv
 Output: data/coded_rules.csv      (one row per confirmed gender-relevant rule)
         data/results_summary.csv  (one row per religion / section)
+        data/chart_summary.csv    (same, with display labels for charts)
 
 Code format (see CODEBOOK.md, "Hand coding"): '0' = not a rule, otherwise
 4 characters: 1 + governs (M/W/B/G) + effect on women + effect on men
@@ -13,6 +14,8 @@ Code format (see CODEBOOK.md, "Hand coding"): '0' = not a rule, otherwise
 import csv
 from collections import Counter
 from pathlib import Path
+
+from scope import ACTIVE
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -65,7 +68,7 @@ def summarize(group):
 
 
 def main():
-    rows = load()
+    rows = [r for r in load() if r["religion"] in ACTIVE]
     keep = ["id", "religion", "section", "book", "chapter", "verse", "heading", "text",
             "code", "governs", "effect_on_women", "effect_on_men"]
     with (DATA / "coded_rules.csv").open("w", newline="", encoding="utf-8") as f:
@@ -74,7 +77,7 @@ def main():
         w.writerows(rows)
 
     groups = []
-    for rel in ["Buddhism", "Christianity", "Hinduism", "Islam", "Jainism", "Judaism", "Sikhism"]:
+    for rel in ACTIVE:
         groups.append((rel, "", [r for r in rows if r["religion"] == rel]))
         if rel == "Christianity":
             for sec in ["Old Testament", "New Testament"]:
@@ -88,7 +91,15 @@ def main():
             s = summarize(g)
             print(f"{rel + (' / ' + sec if sec else ''):<30} " +
                   " ".join(f"{k}={v}" for k, v in s.items()))
-    print(f"{len(rows)} coded rules -> data/coded_rules.csv, data/results_summary.csv")
+    # chart_summary.csv: same counts with display labels, read by the notebook and dashboard
+    names = {"Christianity": "Bible", "Islam": "Quran", "Judaism": "Torah"}
+    with (DATA / "chart_summary.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, ["label", "religion", "text_scope"] + fields[2:])
+        w.writeheader()
+        for rel, sec, g in groups:
+            label = f"{rel} · {sec or ('whole ' + names[rel] if rel == 'Christianity' else names[rel])}"
+            w.writerow({"label": label, "religion": rel, "text_scope": sec or "all", **summarize(g)})
+    print(f"{len(rows)} coded rules -> data/coded_rules.csv, data/results_summary.csv, data/chart_summary.csv")
 
 
 if __name__ == "__main__":

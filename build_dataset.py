@@ -6,6 +6,7 @@ Raw downloads are cached in data/raw/ so re-runs don't hit the network.
 Only the Python standard library is used.
 """
 
+from scope import ACTIVE
 import csv
 import html
 import json
@@ -162,6 +163,30 @@ def strip_manu_footnote(lines):
     return lines
 
 
+def verse_marker(n):
+    """Regex for verse number n as the OCR may print it: digits split by
+    spaces ("1 79.", "10 1.") or read as look-alike letters (l, i, I, o, O)."""
+    alt = {"1": "[1liI]", "0": "[0oO]"}
+    digits = r"\s{0,2}".join(alt.get(d, d) for d in str(n))  # raw OCR double-spaces
+    # Not after a letter, digit or comma (rules out "II, 135" references); the
+    # verse must start like a sentence, and not with an all-caps page header.
+    return re.compile(rf"(?<![\w,]){digits}\s?\.\s+(?=[A-Z('\"‘])(?![A-Z]{{4,}}\b)")
+
+
+def split_merged_verses(verses):
+    """Split verses whose number the OCR broke ("1 79.") out of the verse
+    before them. Only splits at the next missing number in sequence, so an
+    unrelated number in the text can't cause a split."""
+    for c, v in sorted(verses):
+        while (c, v + 1) not in verses:
+            m = verse_marker(v + 1).search(verses[(c, v)], 1)
+            if not m:
+                break
+            verses[(c, v)], verses[(c, v + 1)] = (verses[(c, v)][:m.start()].rstrip(),
+                                                  verses[(c, v)][m.end():])
+            v += 1
+
+
 def line_paragraphs(lines):
     """Like paragraphs(), but yields each paragraph as its list of lines."""
     buf = []
@@ -231,6 +256,7 @@ def hinduism():
             verses[(chapter, last)] += " " + p  # verse continued after a page break
         if chapter == 12 and last >= 126:
             break
+    split_merged_verses(verses)
     for (c, v), text in sorted(verses.items()):
         yield row("Hinduism", "Manusmriti (Laws of Manu)",
                   "Georg Bühler, SBE vol. 25 (1886)", "Laws of Manu", c, v,
@@ -324,7 +350,11 @@ def sikhism():
 
 
 def main():
-    sources = [christianity, islam, judaism, buddhism, hinduism, jainism, sikhism]
+    # readers for out-of-scope texts stay below for the roadmap; only ACTIVE ones run
+    all_sources = {"Christianity": christianity, "Islam": islam, "Judaism": judaism,
+                   "Buddhism": buddhism, "Hinduism": hinduism, "Jainism": jainism,
+                   "Sikhism": sikhism}
+    sources = [all_sources[r] for r in ACTIVE]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     total = 0
     with OUT.open("w", newline="", encoding="utf-8") as f:
