@@ -44,7 +44,7 @@ One verse, rule or paragraph, except the Buddhist Pātimokkha. There, each rule 
 
 ## Hand coding (2026-11-07)
 
-All 1,789 gender-relevant units outside Buddhism were read and coded by hand (Claude, one coder). Codes are in `data/coding/codes_*.txt`, and `summarize_codes.py` merges them into `data/coded_rules.csv` and `data/results_summary.csv`.
+All 1,787 gender-relevant units outside Buddhism were read and coded by hand (Claude, one coder). Codes are in `data/coding/codes_*.txt`, and `summarize_codes.py` merges them into `data/coded_rules.csv` and `data/results_summary.csv`.
 
 | Position | Meaning | Values |
 |---|---|---|
@@ -81,6 +81,20 @@ An independent second coder (a separate Claude agent with no access to the first
 - *Manusmriti's "he".* Coder 1 read rules for "him" (the student, the householder) as men-only (`M`); coder 2 read "he" as generic (`G`). Manu addresses male twice-born men throughout, so both readings are defensible. This is most of why Manusmriti has the lowest exact match (50%). Its men-only count should be read as an upper bound.
 - *Ceremony steps* (Sikh weddings, Jain begging procedure): whether "the couple should bow" is neutral procedure (`N`) or a duty (`R`).
 - *Mixed effects* (a captive woman's protections, levirate marriage "if she consents"): `P` against `X`.
+
+## Manusmriti footnote cleanup and recode (2026-12-10)
+
+The OCR parser was attaching Bühler's footnotes and running page headers to verses: 158 of 2,504 rows contained them. `build_dataset.py` now identifies footnotes by line width (verse lines run ~45–55 characters, footnote lines ~60–70) and by cross-references ("See above, VII, 134"), and removes leftover header tokens. 13 rows still match footnote-like patterns: 5 of them are Bühler's own glosses in the translation ("(i. e. Brahman)"), and about 8 contain short footnote scraps. Four "verses" were footnotes stored as verses and were removed, and one missed verse (9.209) was recovered, giving 2,501 verses. The other six texts are unchanged.
+
+Effect on the hand coding. Units are matched by chapter:verse, because Manusmriti IDs are positional and shifted.
+- **Removed: no longer gender-relevant on the clean text.** 9.187 (`1MRP`) and 8.33 (`1GNN`) had passed the filter only because of footnote words. 2.19 and 6.89 had been coded `0`. Unit 117 (2.19) was part of the 100-unit self-recode sample, which is a historical record and was not re-run.
+- **Recoded:** 4.178 changed from `0` to `1MNR`. The old row held only a footnote; the recovered text includes "let him not have quarrels with … his mother, … his wife, … his daughter".
+- **New units:** 5.100 is `1MNR` (men's purification after a death, as in 5.63). 9.209 is `1MNP` (the same pattern as 9.208). They are in `codes_2162_hindu_recode.txt`.
+- **Unchanged:** the 8 other rows that lost more than 25% of their text (2.32, 9.64, 9.123, 9.131, 9.208, 10.5, 10.66, 11.186) only lost footnote or header text, so their codes still apply.
+
+Manusmriti changed from 330 to 331 rules, men-only from 163 to 165, everyone from 127 to 126, and restricts-women from 75 to 74. None of the changed units are in the second coder's sample, so κ is unchanged.
+
+**Known limitation:** about 53 Manusmriti rows also contain the following verse, because the OCR split its number ("1 79."). This problem predates this cleanup.
 
 ## Recommended next step
 

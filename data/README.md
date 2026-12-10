@@ -23,7 +23,7 @@
 | Islam | Quran | Pickthall (1930) | 6,236 | surah / surah no. / ayah | Clean |
 | Judaism | Torah (Genesis–Deuteronomy) | JPS 1917 via Sefaria | 5,846 | book / chapter / verse | Clean |
 | Buddhism | Pātimokkha for monks **and** nuns | Bhikkhu Brahmali, SuttaCentral | 1,698 | code / section / segment | Clean |
-| Hinduism | Manusmriti (Laws of Manu) | Bühler, SBE 25 (1886) | 2,504 | — / chapter / verse | OCR, ~93% of 2,684 verses |
+| Hinduism | Manusmriti (Laws of Manu) | Bühler, SBE 25 (1886) | 2,501 | — / chapter / verse | OCR, ~93% of 2,684 verses |
 | Jainism | Ākārāṅga Sūtra | Jacobi, SBE 22 (1884) | 645 | book / lecture, lesson / paragraph no. | OCR, noisy |
 | Sikhism | Sikh Rehat Maryada | Kulraj Singh, via sikhs.org | 176 | chapter / article / paragraph | Clean |
 

@@ -11,7 +11,7 @@ How many rules does each religion's core text make that apply specifically to me
 | Christianity | Bible (Old + New Testament) | King James Version, 1611 | 31,102 verses |
 | Islam | Quran | Pickthall, 1930 | 6,236 ayahs |
 | Judaism | Torah | JPS, 1917 | 5,846 verses |
-| Hinduism | Manusmriti | Bühler, 1886 (OCR scan) | 2,504 verses |
+| Hinduism | Manusmriti | Bühler, 1886 (OCR scan) | 2,501 verses |
 | Buddhism | Pātimokkha, monks' and nuns' codes | Bhikkhu Brahmali (SuttaCentral) | 531 rules |
 | Jainism | Ākārāṅga Sūtra | Jacobi, 1884 (OCR scan) | 645 paragraphs |
 | Sikhism | Sikh Rehat Maryada | Kulraj Singh (sikhs.org) | 176 paragraphs |
@@ -23,7 +23,7 @@ Confirmed rules that mention a gender, coded by whose conduct they govern:
 | Text | Rules | Only women | Only men | Both, named | Everyone | Restricts women | Protects women |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Buddhism · Pātimokkha | 531 | 304 | 227 | 0 | 0 | 304 | 0 |
-| Hinduism · Manusmriti | 330 | 34 | 163 | 6 | 127 | 75 | 61 |
+| Hinduism · Manusmriti | 331 | 34 | 165 | 6 | 126 | 74 | 61 |
 | Christianity · Old Testament | 263 | 23 | 86 | 13 | 141 | 49 | 35 |
 | Christianity · New Testament | 60 | 6 | 6 | 5 | 43 | 9 | 11 |
 | Judaism · Torah | 243 | 23 | 77 | 16 | 127 | 46 | 32 |

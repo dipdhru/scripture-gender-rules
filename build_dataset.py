@@ -126,6 +126,53 @@ ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7,
 # Bühler's footnotes cite parallel law books with these abbreviations.
 FOOTNOTE = re.compile(r"\b(Gaut|Vas|Baudh|Ap|Vi|Ya[gj]n|Medh|Gov|Kull|Nar|"
                       r"Nand|Sm|Mahabh|Taitt|Sat)\.")
+# Footnotes without an abbreviation: cross-references ("See above, VII, 134")
+# or a footnote number range opening the paragraph ("21-22. ...").
+CROSS_REF = re.compile(r"\b[Ss]ee (?:above|below)\b|\b[IVXL]+, \d+|^\d+-\d+\.|\bvv?\. \d")
+# Verses are set in larger type than footnotes, so their lines are narrower:
+# in this scan verse lines run ~45-55 characters, footnote lines ~60-70.
+FOOTNOTE_WIDTH = 59
+# Running page header, tolerant of OCR noise: "IV, i59« RULES FOR A SNATAKA. I 5 3"
+PAGE_HEADER = re.compile(r"^\s*[IVXLTl]+,\s*\S{1,5}\s+[A-Z][A-Z' ;:,.J]{4,}[\dIl\s]*$")
+# Header fragments left inside a verse ("3o8 VIII, 308."). Manu's verses never
+# cite chapter and verse numbers, so any "VIII, 308" token is page furniture.
+INLINE_REF = re.compile(r"\s*(?:\b[\dlo]{2,3}\s+)?\b(?:XII|XI|IX|X|VIII|VII|VI|V|IV|III|II|I),"
+                        r"\s*\d{1,3}(?:-\d{1,3})?[-.*]*")
+
+
+def width(line):
+    return len(re.sub(r"\s+", " ", line.strip()))
+
+
+def strip_manu_footnote(lines):
+    """Return the verse lines of a paragraph, dropping Bühler footnote text.
+
+    Returns [] if the whole paragraph is a footnote. The OCR sometimes runs a
+    verse straight into the footnote below it with no blank line, so a run of
+    two wide lines (or a wide final line) cuts the paragraph there.
+    """
+    w = [width(ln) for ln in lines]
+    for i in range(len(lines)):
+        if w[i] >= FOOTNOTE_WIDTH and (i + 1 == len(lines) or w[i + 1] >= FOOTNOTE_WIDTH):
+            lines = lines[:i]
+            break
+    text = " ".join(lines)
+    if not lines or FOOTNOTE.search(text) or CROSS_REF.search(text):
+        return []
+    return lines
+
+
+def line_paragraphs(lines):
+    """Like paragraphs(), but yields each paragraph as its list of lines."""
+    buf = []
+    for ln in lines:
+        if ln.strip():
+            buf.append(ln)
+        elif buf:
+            yield buf
+            buf = []
+    if buf:
+        yield buf
 
 
 def paragraphs(lines):
@@ -152,21 +199,26 @@ def hinduism():
     body = [l for l in lines[start:]
             if not re.search(r"LAWS\s+OF\s+MANU", l)
             # odd-page headers: "VI, 63.  THE ASCETIC.  209"
-            and not re.match(r"^\s*[IVXLl]+,\s*\d+\.\s+[A-Z][A-Z' ;:,.J]+\d*\s*$", l)
+            and not PAGE_HEADER.match(l)
             and not re.fullmatch(r"\s*[A-Z\[\]\d\s]{0,8}\s*", l) or not l.strip()]
 
     chapter, last, verses = 0, 0, {}
-    for p in paragraphs(body):
+    for lns in line_paragraphs(body):
+        p = " ".join(ln.strip() for ln in lns)
         if re.match(r"^Chapter\s+([IVXL]+)", p):
             chapter, last = ROMAN.get(re.match(r"^Chapter\s+([IVXL]+)", p).group(1),
                                       chapter + 1), 0
             continue
+        kept = strip_manu_footnote(lns)
+        if not kept:
+            continue  # footnote, not a verse
+        p = " ".join(ln.strip() for ln in kept)
         # OCR sometimes reads verse "1." as "i."
         m = re.match(r"^(\d{1,3}|i)\.\s+(.*)", p)
         if m:
             n = 1 if m.group(1) == "i" else int(m.group(1))
             text = m.group(2)
-            if FOOTNOTE.search(text) or not text[:1].isalpha() and text[:1] not in "('\"":
+            if not text[:1].isalpha() and text[:1] not in "('\"":
                 continue  # footnote, not a verse
             if n == 1 and last > 50:  # chapter header lost in OCR
                 chapter, last = chapter + 1, 0
@@ -175,14 +227,14 @@ def hinduism():
             if last < n <= last + 10:
                 verses[(chapter, n)] = text
                 last = n
-        elif last and not FOOTNOTE.search(p) and (chapter, last) in verses:
+        elif last and (chapter, last) in verses:
             verses[(chapter, last)] += " " + p  # verse continued after a page break
         if chapter == 12 and last >= 126:
             break
     for (c, v), text in sorted(verses.items()):
         yield row("Hinduism", "Manusmriti (Laws of Manu)",
                   "Georg Bühler, SBE vol. 25 (1886)", "Laws of Manu", c, v,
-                  dehyphen(text), url, "Public domain")
+                  dehyphen(INLINE_REF.sub(" ", text)), url, "Public domain")
 
 
 # --- Jainism: Akaranga Sutra (monastic conduct), from an OCR scan -----------
