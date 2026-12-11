@@ -1,5 +1,7 @@
 # Gendered rules in scripture
 
+> **These counts are being revised (11 December 2026).** The keyword filter that chose which verses to read missed many important ones, including Ephesians 5:22, 1 Timothy 2:12, Quran 4:11 and 4:34, and Deuteronomy 24:1. Please don't rely on or quote the results here, in `explainer.ipynb` or on the charts page until this notice is gone.
+
 How many rules does each religion's core text make that apply specifically to men or to women, and do those rules restrict or protect? This project collects one core text per religion, finds the gender-relevant rules, codes each one by hand, and checks the coding with an independent second coder.
 
 **Current scope: the three Abrahamic scriptures (Bible, Quran, Torah).** Sikhism, Hinduism and Buddhism are being re-sourced and Jainism is paused; see [`ROADMAP.md`](ROADMAP.md). Their readers and hand codes are kept in the repo, but they are not built or counted. The in-scope list lives in [`scope.py`](scope.py).

@@ -68,6 +68,7 @@ PAGE = """<!DOCTYPE html>
   main .gr-table th { white-space: normal; vertical-align: bottom; }
   .site-note { max-width: 72ch; margin: 0; padding: 12px 16px; border: 1px solid var(--color-border-line);
                border-radius: var(--cds-radius); color: var(--color-fg-muted); font-size: .9375rem; }
+  .site-notice { border: 2px solid var(--color-bad); color: var(--color-fg); font-size: 1rem; }
   .site-links { margin: 32px 0 0; padding-top: 18px; border-top: 1px solid var(--color-border-line);
                 display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9375rem; }
 </style>
@@ -114,6 +115,11 @@ const dash = (() => {
 NOTE = """<noscript><p class="site-note">The charts on this page need JavaScript. The same numbers are in the
 <a href="@REPO@#results">project README</a>.</p></noscript>"""
 
+NOTICE = """<p class="site-note site-notice"><strong>These counts are being revised (11 December 2026).</strong>
+The automatic filter that chose which verses to read missed many important ones, including Ephesians 5:22,
+1 Timothy 2:12, Quran 4:11 and 4:34, and Deuteronomy 24:1. Please don't rely on or quote the numbers below until
+this notice is gone.</p>"""
+
 CAVEAT = """<p class="site-note">These are counts from one older English translation of each text. An AI did
 the coding and no religious scholar has reviewed it. The numbers describe the texts; they don't rank religions.</p>"""
 
@@ -125,6 +131,7 @@ def main():
     charts = charts.replace("see ROADMAP.md", f'see the <a href="{REPO}/blob/main/ROADMAP.md">roadmap</a>')
     assert charts.count("  </header>\n") == 1, "caveat goes right after the page header"
     charts = charts.replace("  </header>\n", "  </header>\n  " + CAVEAT + "\n")
+    charts = charts.replace('<div class="gr">\n', '<div class="gr">\n  ' + NOTICE + "\n", 1)
 
     page = PAGE
     for key, value in {"NOTE": NOTE, "CHARTS": charts.strip(), "REPO": REPO, "SITE": SITE,
