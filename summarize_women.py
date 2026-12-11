@@ -3,8 +3,10 @@
 Usage:  python3 summarize_women.py [second coder's codes.txt]
 Input:  data/coding/women_verses.csv, data/coding/women_codes.csv,
         data/coding/women_coder2_key.json
-Output: data/women_rules.csv, data/chart_summary.csv and, with a second
-        coder's file, data/coding/women_agreement.csv plus Cohen's kappa
+        data/coding/buddhist_passages.csv, data/coding/buddhist_codes.csv
+Output: data/women_rules.csv, data/buddhist_rules.csv, data/chart_summary.csv
+        and, with a second coder's file, data/coding/women_agreement.csv plus
+        Cohen's kappa (the Buddhist sample is always compared)
 
 Code format: see CODEBOOK.md ("Hand coding"). Christianity is the New
 Testament only, so laws in the Torah aren't counted a second time through the
@@ -45,8 +47,54 @@ def agreement(path, verses, codes):
     rows = [{"uid": u, "id": i, "text_group": byid[i]["text_group"], "coder1": codes[i], "coder2": second[u],
              "text": byid[i]["text"]} for u, i in sorted(key.items())]
     write(DATA / "coding" / "women_agreement.csv", rows)
+    report(rows)
+
+
+def count(label, religion, read_n, rules):
+    """One row of chart_summary.csv: the rules that affect women, by effect and by whom they bind."""
+    about = [r for r in rules if r["effect_on_women"] != "none"]
+    eff, gov = Counter(r["effect_on_women"] for r in about), Counter(r["governs"] for r in about)
+    return {"label": label, "religion": religion, "verses_read": read_n, "rules": len(rules),
+            "affect_women": len(about), "restrict_women": eff["restricts"], "protect_women": eff["protects"],
+            "mixed_women": eff["mixed"], "to_women": gov["women"], "to_men": gov["men"],
+            "to_both": gov["both (named)"], "to_everyone": gov["everyone"]}
+
+
+def buddhism():
+    """Rules and teachings found in the Buddhist texts. A nuns' rule that also binds monks is coded B."""
+    passages = read(DATA / "coding" / "buddhist_passages.csv")
+    codes = {r["id"]: r for r in read(DATA / "coding" / "buddhist_codes.csv")}
+    assert {p["id"] for p in passages} == set(codes), "every listed passage needs exactly one code"
+    rules = [dict(p, form=c["form"], code=c["code"], governs=GOVERNS[c["code"][1]],
+                  effect_on_women=EFFECT[c["code"][2]], effect_on_men=EFFECT[c["code"][3]])
+             for p in passages for c in [codes[p["id"]]] if c["code"] != "0"]
+    write(DATA / "buddhist_rules.csv", rules)
+    direct = [r for r in rules if r["source"] == "Suttas" and r["form"] == "rule"]
+    teach = [r for r in rules if r["form"] == "teaching" and r["effect_on_women"] != "none"]
+    print("Sutta teachings that affect women:", len(teach), dict(Counter(r["effect_on_women"] for r in teach)),
+          dict(Counter(r["governs"] for r in teach)))
+    n = Counter(p["source"] == "Suttas" for p in passages)
+    second_coder(passages, {i: c["code"] for i, c in codes.items()})
+    return [count("Buddhist Suttas", "Buddhism", n[True], direct),
+            count("Buddhist monastic code", "Buddhism", n[False], [r for r in rules if r["source"] != "Suttas"])]
+
+
+def second_coder(passages, codes):
+    folder = DATA / "coding"
+    key = json.loads((folder / "buddhist_coder2_key.json").read_text())
+    second = dict(line.split()[:2] for line in (folder / "buddhist_coder2_codes.txt").read_text().splitlines()
+                  if line.strip())
+    assert set(second) == set(key)
+    byid = {p["id"]: p for p in passages}
+    rows = [{"uid": u, "id": i, "source": byid[i]["source"], "coder1": codes[i], "coder2": second[u],
+             "text": byid[i]["text"]} for u, i in sorted(key.items())]
+    write(folder / "buddhist_agreement.csv", rows)
+    report(rows)
+
+
+def report(rows):
     both = [r for r in rows if r["coder1"] != "0" and r["coder2"] != "0"]
-    print(f"second coder: {len(rows)} verses, exact match {sum(r['coder1'] == r['coder2'] for r in rows)}")
+    print(f"second coder: {len(rows)} passages, exact match {sum(r['coder1'] == r['coder2'] for r in rows)}")
     for k, name in enumerate(["is it a rule", "whose conduct", "effect on women", "effect on men"]):
         group = rows if k == 0 else both  # later positions only exist where both coders saw a rule
         po, kp = kappa([parts(r["coder1"])[k] for r in group], [parts(r["coder2"])[k] for r in group])
@@ -62,17 +110,9 @@ def main():
              for v in verses if codes[v["id"]] != "0"]
     write(DATA / "women_rules.csv", rules)
 
-    summary = []
-    for text, religion in TEXTS:
-        g = [r for r in rules if r["text_group"] == text]
-        about = [r for r in g if r["effect_on_women"] != "none"]
-        eff, gov = Counter(r["effect_on_women"] for r in about), Counter(r["governs"] for r in about)
-        summary.append({"label": text, "religion": religion,
-                        "verses_read": sum(v["text_group"] == text for v in verses), "rules": len(g),
-                        "affect_women": len(about), "restrict_women": eff["restricts"],
-                        "protect_women": eff["protects"], "mixed_women": eff["mixed"],
-                        "to_women": gov["women"], "to_men": gov["men"], "to_both": gov["both (named)"],
-                        "to_everyone": gov["everyone"]})
+    summary = [count(text, religion, sum(v["text_group"] == text for v in verses),
+                     [r for r in rules if r["text_group"] == text]) for text, religion in TEXTS]
+    summary += buddhism()
     write(DATA / "chart_summary.csv", summary)
     for s in summary:
         print(s)

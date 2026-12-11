@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/dipdhru/scripture-gender-rules"
 SITE = "https://dipdhru.github.io/scripture-gender-rules/"
-DESCRIPTION = ("Which rules in the Torah, New Testament and Quran restrict women, which protect them, "
+DESCRIPTION = ("Which rules in the Torah, New Testament, Quran and Buddhist texts restrict women, which protect them, "
                "and who is told what to do.")
 
 PAGE = """<!DOCTYPE html>
@@ -25,9 +25,9 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rules about women in the Torah, New Testament and Quran</title>
+<title>Rules about women in the Torah, New Testament, Quran and Buddhist texts</title>
 <meta name="description" content="@DESCRIPTION@">
-<meta property="og:title" content="Rules about women in the Torah, New Testament and Quran">
+<meta property="og:title" content="Rules about women in the Torah, New Testament, Quran and Buddhist texts">
 <meta property="og:description" content="@DESCRIPTION@">
 <meta property="og:type" content="website">
 <meta property="og:url" content="@SITE@">
@@ -119,10 +119,10 @@ NOTE = """<noscript><p class="site-note">The charts on this page need JavaScript
 
 CAVEAT = """<div class="site-note">
     <p><strong>This is a study in progress, not a comment on any religion.</strong> It isn't a criticism of Judaism,
-    Christianity or Islam. These three come first only because their texts are available online as clean, numbered data.
-    Hindu, Buddhist, Jain and Sikh scriptures are <a href="@REPO@/blob/main/ROADMAP.md">planned next</a> and will be
+    Christianity, Islam or Buddhism. These come first only because their texts are available online as clean, numbered
+    data. Hindu, Jain and Sikh scriptures are <a href="@REPO@/blob/main/ROADMAP.md">planned next</a> and will be
     studied with the same method.</p>
-    <p>These are counts from one older English translation of each text. An AI did the coding and no religious scholar
+    <p>These are counts from one English translation of each text. An AI did the coding and no religious scholar
     has reviewed it. The numbers describe the texts; they don't rank religions.</p>
   </div>"""
 

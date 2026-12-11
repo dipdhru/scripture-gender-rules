@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rules about women in the Torah, New Testament and Quran</title>
-<meta name="description" content="Which rules in the Torah, New Testament and Quran restrict women, which protect them, and who is told what to do.">
-<meta property="og:title" content="Rules about women in the Torah, New Testament and Quran">
-<meta property="og:description" content="Which rules in the Torah, New Testament and Quran restrict women, which protect them, and who is told what to do.">
+<title>Rules about women in the Torah, New Testament, Quran and Buddhist texts</title>
+<meta name="description" content="Which rules in the Torah, New Testament, Quran and Buddhist texts restrict women, which protect them, and who is told what to do.">
+<meta property="og:title" content="Rules about women in the Torah, New Testament, Quran and Buddhist texts">
+<meta property="og:description" content="Which rules in the Torah, New Testament, Quran and Buddhist texts restrict women, which protect them, and who is told what to do.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dipdhru.github.io/scripture-gender-rules/">
 <style>
@@ -59,7 +59,7 @@
 <script>
 // Stand-in for the dashboard's data API: same calls, with the data built in.
 const dash = (() => {
-  const rows = [{"label": "Torah", "religion": "Judaism", "verses_read": "721", "rules": "200", "affect_women": "132", "restrict_women": "81", "protect_women": "40", "mixed_women": "11", "to_women": "34", "to_men": "32", "to_both": "24", "to_everyone": "42"}, {"label": "New Testament", "religion": "Christianity", "verses_read": "586", "rules": "84", "affect_women": "64", "restrict_women": "35", "protect_women": "14", "mixed_women": "15", "to_women": "31", "to_men": "21", "to_both": "9", "to_everyone": "3"}, {"label": "Quran", "religion": "Islam", "verses_read": "308", "rules": "85", "affect_women": "73", "restrict_women": "25", "protect_women": "39", "mixed_women": "9", "to_women": "16", "to_men": "31", "to_both": "15", "to_everyone": "11"}];
+  const rows = [{"label": "Torah", "religion": "Judaism", "verses_read": "721", "rules": "200", "affect_women": "132", "restrict_women": "81", "protect_women": "40", "mixed_women": "11", "to_women": "34", "to_men": "32", "to_both": "24", "to_everyone": "42"}, {"label": "New Testament", "religion": "Christianity", "verses_read": "586", "rules": "84", "affect_women": "64", "restrict_women": "35", "protect_women": "14", "mixed_women": "15", "to_women": "31", "to_men": "21", "to_both": "9", "to_everyone": "3"}, {"label": "Quran", "religion": "Islam", "verses_read": "308", "rules": "85", "affect_women": "73", "restrict_women": "25", "protect_women": "39", "mixed_women": "9", "to_women": "16", "to_men": "31", "to_both": "15", "to_everyone": "11"}, {"label": "Buddhist Suttas", "religion": "Buddhism", "verses_read": "1147", "rules": "38", "affect_women": "27", "restrict_women": "19", "protect_women": "6", "mixed_women": "2", "to_women": "14", "to_men": "4", "to_both": "6", "to_everyone": "3"}, {"label": "Buddhist monastic code", "religion": "Buddhism", "verses_read": "339", "rules": "339", "affect_women": "311", "restrict_women": "296", "protect_women": "5", "mixed_women": "10", "to_women": "130", "to_men": "7", "to_both": "174", "to_everyone": "0"}];
   const colors = ['var(--s-women)', 'var(--s-men)', 'var(--s-both)', 'var(--s-restrict)', 'var(--s-protect)'];
   return {
     colors,
@@ -118,15 +118,15 @@ const dash = (() => {
 
 <div class="gr">
   <header class="gr-head">
-    <h1 id="title">Rules about women in the Torah, New Testament and Quran</h1>
-    <p>Of the rules that affect women, <b class="gr-n" data-draw="pct" data-source="summary" data-field="restrict_women" data-where="label=Torah">—</b> in the Torah and <b class="gr-n" data-draw="pct" data-source="summary" data-field="restrict_women" data-where="label=New Testament">—</b> in the New Testament restrict them. In the Quran, <b class="gr-n" data-draw="pct" data-source="summary" data-field="protect_women" data-where="label=Quran">—</b> protect them, but a second coder judged that balance differently, so treat it as uncertain. All three texts contain both kinds.</p>
+    <h1 id="title">Rules about women in the Torah, New Testament, Quran and Buddhist texts</h1>
+    <p>Of the rules that affect women, <b class="gr-n" data-draw="pct" data-source="summary" data-field="restrict_women" data-where="label=Torah">—</b> in the Torah and <b class="gr-n" data-draw="pct" data-source="summary" data-field="restrict_women" data-where="label=New Testament">—</b> in the New Testament restrict them. In the Quran, <b class="gr-n" data-draw="pct" data-source="summary" data-field="protect_women" data-where="label=Quran">—</b> protect them, but a second coder judged that balance differently, so treat it as uncertain. The Buddhist Suttas give few direct rules: <b class="gr-n" data-draw="pct" data-source="summary" data-field="restrict_women" data-where="label=Buddhist Suttas">—</b> of them restrict women, but there are only 27, and 14 of those come from two passages. All four contain both kinds.</p>
   </header>
   <div class="site-note">
     <p><strong>This is a study in progress, not a comment on any religion.</strong> It isn't a criticism of Judaism,
-    Christianity or Islam. These three come first only because their texts are available online as clean, numbered data.
-    Hindu, Buddhist, Jain and Sikh scriptures are <a href="https://github.com/dipdhru/scripture-gender-rules/blob/main/ROADMAP.md">planned next</a> and will be
+    Christianity, Islam or Buddhism. These come first only because their texts are available online as clean, numbered
+    data. Hindu, Jain and Sikh scriptures are <a href="https://github.com/dipdhru/scripture-gender-rules/blob/main/ROADMAP.md">planned next</a> and will be
     studied with the same method.</p>
-    <p>These are counts from one older English translation of each text. An AI did the coding and no religious scholar
+    <p>These are counts from one English translation of each text. An AI did the coding and no religious scholar
     has reviewed it. The numbers describe the texts; they don't rank religions.</p>
   </div>
 
@@ -154,14 +154,31 @@ const dash = (() => {
       <div class="gr-chart" data-draw="governs" data-source="summary">—</div>
     </section>
 
+    <section class="gr-card gr-wide" id="buddhist">
+      <h2>Buddhist texts need two more numbers</h2>
+      <p class="gr-note"><strong>Teachings.</strong> The Suttas mostly describe good or bad conduct and what it leads to, instead of giving orders. Counted separately, 118 such teachings affect women: 69 praise or reward good conduct, 47 warn or add duties, and 2 are mixed. 50 of them speak to women and men together. They aren't in the charts above, because the other texts were counted by direct rules only.</p>
+      <p class="gr-note"><strong>The monastic code.</strong> This is a rulebook for people who choose to be ordained, so it isn't in the charts either. Nuns have more rules than monks:</p>
+      <div class="gr-tablewrap">
+        <table class="gr-table" style="max-width: 32rem">
+          <thead><tr><th>Rules</th><th>Nuns</th><th>Monks</th></tr></thead>
+          <tbody>
+            <tr><td>The same for both</td><td>174</td><td>174</td></tr>
+            <tr><td>Only for this group</td><td>130</td><td>46</td></tr>
+            <tr><td>Total</td><td>304</td><td>220</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gr-note">Seven procedures for settling disputes, the same for both, are left out.</p>
+    </section>
+
     <section class="gr-card gr-wide" id="table">
       <h2>All counts</h2>
-      <p class="gr-note">Every verse that mentions a woman was read. Most are stories rather than rules, and some rules mention a woman without affecting women in particular.</p>
+      <p class="gr-note">These are the verses or paragraphs that mention a woman, plus all the nuns' rules. Most are stories rather than rules, and some rules mention a woman without affecting women in particular. In the monastic code, "told to both" means a nuns' rule that monks also have.</p>
       <div class="gr-tablewrap">
         <table class="gr-table" data-source="summary" data-row-key="label">
           <thead><tr>
             <th data-field="label">Text</th>
-            <th data-field="verses_read">Verses read</th>
+            <th data-field="verses_read">Passages</th>
             <th data-field="rules">Rules found</th>
             <th data-field="affect_women">Affect women</th>
             <th data-field="restrict_women">Restrict</th>
@@ -181,10 +198,11 @@ const dash = (() => {
   <details>
     <summary>How these numbers were made</summary>
     <dl>
-      <dt>Texts</dt><dd>Torah (JPS, 1917), New Testament (King James Version, 1611) and Quran (Pickthall, 1930). The Torah is also the start of the Christian Old Testament, so its laws are counted once, under Torah. The rest of the Old Testament isn't covered.</dd>
-      <dt>Reading</dt><dd>An AI (Claude) read every verse that mentions a woman and coded it. An earlier version read only verses worded like commands and missed many rules, so those results were withdrawn on 11 December 2026.</dd>
+      <dt>Texts</dt><dd>Torah (JPS, 1917), New Testament (King James Version, 1611) and Quran (Pickthall, 1930). The Torah is also the start of the Christian Old Testament, so its laws are counted once, under Torah. The rest of the Old Testament isn't covered. The Buddhist Suttas are the four main collections (Digha, Majjhima, Samyutta and Anguttara Nikaya) translated by Bhikkhu Sujato, and the monastic code is translated by Bhikkhu Brahmali. Both are modern translations, unlike the other three.</dd>
+      <dt>Reading</dt><dd>An AI (Claude) read every verse or Sutta paragraph that mentions a woman and coded it. The 174 nuns' rules that monks share were coded as one group, not one by one. An earlier version read only verses worded like commands and missed many rules, so those results were withdrawn on 11 December 2026.</dd>
       <dt>Rule</dt><dd>A verse that commands, forbids, permits or penalizes a behaviour. Stories, prophecy, prayers and orders to one person in a story aren't counted. A law spread over several verses counts once for each verse that states part of it.</dd>
       <dt>Reliability</dt><dd>A second AI coder, working separately, coded 225 of these verses without seeing the first codes. Cohen's κ was 0.89 for "is it a rule", 0.83 for whose conduct it governs, 0.76 for effect on women and 0.68 for effect on men, where 1 is perfect agreement. In the sample, the second coder also found more restricting than protecting rules in the New Testament (19 and 5) and the Torah (16 and 11). In the Quran the two disagreed: before corrections, the first found 15 restricting and 19 protecting, the second 15 and 11.</dd>
+      <dt>Reliability, Buddhist texts</dt><dd>The second coder coded 140 passages. For the Suttas, κ was only 0.64 for "is it a rule", because it is often unclear when a teaching becomes a rule, and 0.82 for effect on women. For the monastic code, effect on women was 0.81. Six codes for nuns' rules were corrected afterwards.</dd>
       <dt>Not counted</dt><dd>Rules that never mention a woman, including rules only about men. Hadith, Talmud and later legal traditions aren't included either.</dd>
     </dl>
   </details>
@@ -291,10 +309,13 @@ const dash = (() => {
     el.textContent = r ? pct(num(r, el.dataset.field) / num(r, 'affect_women')) : '—';
   });
 
+  // The monastic code binds only ordained people, so it has its own section instead of a bar.
+  const charted = (r) => r.label !== 'Buddhist monastic code';
+
   // ---- 100% stacked bar per text, with the count inside each segment
   function shares(name, parts) {
     dash.draw(name, (el) => {
-      const rows = ready(el);
+      const rows = ready(el)?.filter(charted);
       if (!rows) return;
       const barH = 26;
       const f = frame(el, rows, barH);

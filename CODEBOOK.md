@@ -1,6 +1,6 @@
 # Codebook: tagging rules and gender
 
-> **Scope (2026-12-10):** results now cover Christianity, Islam and Judaism only (`scope.py`, `ROADMAP.md`). Sections below that mention other religions are kept as a record of how their codes were made; those codes stay in `data/coding/` for when the traditions return.
+> **Scope (2026-12-11):** results cover Christianity, Islam, Judaism and, in the section "Buddhist texts", Buddhism (`ROADMAP.md`). Sections below that mention other religions are kept as a record of how their codes were made; those codes stay in `data/coding/` for when the traditions return.
 
 `tag_rules.py` reads `data/religious_texts.csv` and writes `data/rules_tagged.csv` (one row per unit) and `data/validation_sample.csv` (20 rows per in-scope religion for hand-checking). Every tag comes from a visible keyword pattern in the script. This is a **baseline**: its accuracy is measured below and isn't good enough yet to publish final numbers.
 
@@ -35,6 +35,33 @@ The "after" column flatters the coding, because the corrections came from lookin
 - Declarations and promises aren't rules: Quran 33:4, 33:6, 33:31 and 58:2 became `0`. Quran 58:4 and Deuteronomy 22:18 don't mention an effect on women in their own words and became `1MNR`.
 
 **The Quran result is sensitive.** In the Quran sample, coder 1 first found 19 protecting, 15 restricting and 4 mixed rules, and coder 2 found 11, 15 and 8. Coder 2 more often called a rule mixed when it protects a woman within limits. The direction of the Quran result therefore depends on the coder. Coder 2's sample supports the direction of the New Testament result (19 restricting, 5 protecting) and, less strongly, the Torah result (16 and 11; coder 1's Torah sample was even, at 14 each).
+
+## Buddhist texts (11 December 2026)
+
+**Passages.** `list_buddhist_passages.py` lists 1,147 Sutta paragraphs that mention women, 304 nuns' rules and the 35 monks' rules that mention women. Identical paragraphs, and the near-identical ones in `REPEATS`, are listed once. The codes use the same four positions.
+
+**Two forms.** The Suttas often teach by describing a person's conduct and what it leads to, so each code also has a `form`:
+- `rule`: a direct command, prohibition, permission or penalty, as in the other three texts.
+- `teaching`: conduct described as good or bad with a result for that person, such as rebirth in heaven or hell, praise or blame. Praised or rewarded conduct is usually `P`; punished conduct or extra duties is `R`.
+
+Only `rule` is used in the charts. `teaching` is broader than the definition used for the other texts, so the two must not be added together in a comparison.
+
+**Coded `0`.** Claims about what women are like or can become, whether demeaning or affirming, aren't rules. Examples are that a woman can't be a Buddha (MN 115), that women don't attend councils (AN 4.80), and that women can reach awakening (AN 8.51). Counting rules therefore misses part of what these texts say about women.
+
+**Monastic code.** A nuns' rule that monks also have is `1BRR` (174 rules). Those were matched to the monks' code and coded as a group, not one by one. A rule only for nuns is `1WRN`, or `1WXN` if it also protects other women (130 rules). A monks' rule that limits his contact with women is `1MNR` unless it protects women from him (`P`) or takes something from them (`R`).
+
+**Reliability.** The second coder coded 140 passages from `data/coding/buddhist_coder2_instructions.md`: 100 from the Suttas and 40 from the monastic code (none of the shared rules). Pairs are in `data/coding/buddhist_agreement.csv`.
+
+| Code position | Suttas κ | Monastic code κ |
+|---|---:|---:|
+| Is it a rule or teaching? | 0.64 (n=100) | all are rules |
+| Whose conduct it governs | 0.89 (n=43) | 1.00 (n=40) |
+| Effect on women | 0.82 (n=43) | 0.81 (n=40) |
+| Effect on men | 0.85 (n=43) | 1.00 (n=40) |
+
+Of the 20 direct rules in the sample, coder 2 called 6 not rules, so the count of 27 is soft. The direction was the same for both: 8 restricting and 2 protecting for coder 1, 7 and 3 for coder 2.
+
+**Correction.** Six nuns' duties towards other nuns, such as nursing a sick disciple, were first coded `P`. Duties on women count as restricting, so they became mixed (`1WXN`). The κ values above are from before this change. Disagreements about the Suttas were left as coded.
 
 ## Unit
 

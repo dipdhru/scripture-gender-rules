@@ -1,6 +1,6 @@
 # Religious texts dataset
 
-`religious_texts.csv` contains one row per verse, rule or paragraph from the core text of each religion in scope (Christianity, Islam, Judaism; see `../ROADMAP.md`). It is rebuilt by `python3 build_dataset.py` from the cached downloads in `raw/`.
+`religious_texts.csv` contains one row per verse, rule or paragraph from the core texts of Christianity, Islam and Judaism. The Buddhist passages are in `coding/buddhist_passages.csv`. It is rebuilt by `python3 build_dataset.py` from the cached downloads in `raw/`.
 
 ## Columns
 
@@ -33,6 +33,7 @@
 | `coded_rules.csv` | `summarize_codes.py` | first version (superseded): 610 rules; the keyword filter missed many |
 | `results_summary.csv` | `summarize_codes.py` | first version's counts per text (superseded) |
 | `women_rules.csv` | `summarize_women.py` | current results: every rule found in verses that mention women |
+| `buddhist_rules.csv` | `summarize_women.py` | every rule and teaching found in the Buddhist passages (`form` says which) |
 | `chart_summary.csv` | `summarize_women.py` | current counts per text, used by the charts page and notebook |
 | `features.csv` | `v1.ipynb` | one row per verse: `text_clean`, labels (`candidate`, `gendered_rule`, `governs`, effects) and features (`n_words`, `female_terms`, `male_terms`, `thou_ye`, `modal_shall`, `modal_must_may`, `if_case`, `position`, `tagger_rule`). About 20 MB, so not committed; re-run the notebook to rebuild it. Note that `tagger_rule`, `female_terms` and `male_terms` were used to choose the candidates, so they leak the label. |
 
