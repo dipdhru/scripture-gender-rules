@@ -6,6 +6,8 @@ How many rules does each religion's core text make that apply specifically to me
 
 **Start with [`explainer.ipynb`](explainer.ipynb)**, a step-by-step walkthrough with charts. [`docs/how_the_data_works.html`](docs/how_the_data_works.html) explains in plain language how the texts are collected, combined and checked. [`v1.ipynb`](v1.ipynb) holds the data-validity checks, preprocessing and feature engineering.
 
+**See the charts online:** [Gendered Rules in Scripture](https://claude.ai/artifact/WwmVs17STPmURrGxaPgYAy), an interactive dashboard.
+
 ## Texts
 
 | Religion | Text | Translation | Units |
