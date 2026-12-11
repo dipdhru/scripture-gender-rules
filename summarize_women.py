@@ -3,10 +3,12 @@
 Usage:  python3 summarize_women.py [second coder's codes.txt]
 Input:  data/coding/women_verses.csv, data/coding/women_codes.csv,
         data/coding/women_coder2_key.json
-        data/coding/buddhist_passages.csv, data/coding/buddhist_codes.csv
-Output: data/women_rules.csv, data/buddhist_rules.csv, data/chart_summary.csv
-        and, with a second coder's file, data/coding/women_agreement.csv plus
-        Cohen's kappa (the Buddhist sample is always compared)
+        data/coding/buddhist_passages.csv, data/coding/buddhist_codes.csv,
+        data/coding/hindu_passages.csv, data/coding/hindu_codes.csv
+Output: data/women_rules.csv, data/buddhist_rules.csv, data/hindu_rules.csv,
+        data/chart_summary.csv and, with a second coder's file,
+        data/coding/women_agreement.csv plus Cohen's kappa (the Buddhist and
+        Hindu samples are always compared)
 
 Code format: see CODEBOOK.md ("Hand coding"). Christianity is the New
 Testament only, so laws in the Torah aren't counted a second time through the
@@ -74,21 +76,36 @@ def buddhism():
     print("Sutta teachings that affect women:", len(teach), dict(Counter(r["effect_on_women"] for r in teach)),
           dict(Counter(r["governs"] for r in teach)))
     n = Counter(p["source"] == "Suttas" for p in passages)
-    second_coder(passages, {i: c["code"] for i, c in codes.items()})
+    second_coder("buddhist", passages, {i: c["code"] for i, c in codes.items()})
     return [count("Buddhist Suttas", "Buddhism", n[True], direct),
             count("Buddhist monastic code", "Buddhism", n[False], [r for r in rules if r["source"] != "Suttas"])]
 
 
-def second_coder(passages, codes):
+def hinduism():
+    """Rules in the Manusmriti and the Bhagavad Gita, one row each."""
+    passages = read(DATA / "coding" / "hindu_passages.csv")
+    codes = {r["id"]: r["code"] for r in read(DATA / "coding" / "hindu_codes.csv")}
+    assert {p["id"] for p in passages} == set(codes), "every listed passage needs exactly one code"
+    rules = [dict(p, code=codes[p["id"]], governs=GOVERNS[codes[p["id"]][1]],
+                  effect_on_women=EFFECT[codes[p["id"]][2]], effect_on_men=EFFECT[codes[p["id"]][3]])
+             for p in passages if codes[p["id"]] != "0"]
+    write(DATA / "hindu_rules.csv", rules)
+    if (DATA / "coding" / "hindu_coder2_codes.txt").exists():
+        second_coder("hindu", passages, codes)
+    return [count(text, "Hinduism", sum(p["source"] == text for p in passages),
+                  [r for r in rules if r["source"] == text]) for text in ("Manusmriti", "Bhagavad Gita")]
+
+
+def second_coder(name, passages, codes):
     folder = DATA / "coding"
-    key = json.loads((folder / "buddhist_coder2_key.json").read_text())
-    second = dict(line.split()[:2] for line in (folder / "buddhist_coder2_codes.txt").read_text().splitlines()
+    key = json.loads((folder / f"{name}_coder2_key.json").read_text())
+    second = dict(line.split()[:2] for line in (folder / f"{name}_coder2_codes.txt").read_text().splitlines()
                   if line.strip())
     assert set(second) == set(key)
     byid = {p["id"]: p for p in passages}
     rows = [{"uid": u, "id": i, "source": byid[i]["source"], "coder1": codes[i], "coder2": second[u],
              "text": byid[i]["text"]} for u, i in sorted(key.items())]
-    write(folder / "buddhist_agreement.csv", rows)
+    write(folder / f"{name}_agreement.csv", rows)
     report(rows)
 
 
@@ -113,6 +130,7 @@ def main():
     summary = [count(text, religion, sum(v["text_group"] == text for v in verses),
                      [r for r in rules if r["text_group"] == text]) for text, religion in TEXTS]
     summary += buddhism()
+    summary += hinduism()
     write(DATA / "chart_summary.csv", summary)
     for s in summary:
         print(s)

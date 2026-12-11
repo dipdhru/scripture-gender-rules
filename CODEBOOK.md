@@ -1,6 +1,6 @@
 # Codebook: tagging rules and gender
 
-> **Scope (2026-12-11):** results cover Christianity, Islam, Judaism and, in the section "Buddhist texts", Buddhism (`ROADMAP.md`). Sections below that mention other religions are kept as a record of how their codes were made; those codes stay in `data/coding/` for when the traditions return.
+> **Scope (2026-12-11):** results cover Christianity, Islam, Judaism and, in the section "Buddhist texts", Buddhism and Hinduism (`ROADMAP.md`). Sections below that mention other religions are kept as a record of how their codes were made; those codes stay in `data/coding/` for when the traditions return.
 
 `tag_rules.py` reads `data/religious_texts.csv` and writes `data/rules_tagged.csv` (one row per unit) and `data/validation_sample.csv` (20 rows per in-scope religion for hand-checking). Every tag comes from a visible keyword pattern in the script. This is a **baseline**: its accuracy is measured below and isn't good enough yet to publish final numbers.
 
@@ -62,6 +62,30 @@ Only `rule` is used in the charts. `teaching` is broader than the definition use
 Of the 20 direct rules in the sample, coder 2 called 6 not rules, so the count of 27 is soft. The direction was the same for both: 8 restricting and 2 protecting for coder 1, 7 and 3 for coder 2.
 
 **Correction.** Six nuns' duties towards other nuns, such as nursing a sick disciple, were first coded `P`. Duties on women count as restricting, so they became mixed (`1WXN`). The κ values above are from before this change. Disagreements about the Suttas were left as coded.
+
+## Hindu texts (11 December 2026)
+
+**Passages.** `list_hindu_passages.py` lists the 505 Manusmriti verses and 8 Bhagavad Gita verses that mention women. The first version of this project coded the Manusmriti from keyword-filtered candidates (`codes_*_hindu_*.txt`); those codes aren't used.
+
+**Text.** No clean digital copy of Bühler's Manusmriti could be downloaded (sacred-texts.com blocks scripts, and Wikisource has only chapter 1). The verses come from three OCR scans on archive.org: the first scan's text, with 58 verses it lost taken from the other two. The OCR printed verse 110 as "no." and 111 as "in.", which the parser now reads. 9 verses are lost in all three. Some units still contain the start of the next verse; each is coded by its own verse only.
+
+**Decisions.** The same four positions, with these choices for a law book:
+- A verse that states a legal consequence (a fine, outcasting, hell, a penance) or tells a group what to do is a rule. Definitions, classifications of people (the mixed castes of chapter 10, the twelve kinds of sons) and descriptions of what women are like (2.213, 9.14 to 9.17) are `0`.
+- Marriage rules follow the Torah codes: a man told whom he may not marry is `1MRR` when a group of women is excluded (3.8, the Shudra wife verses), and `1MNR` otherwise.
+- Rules that put women under guard or dependence are `R`, even when the text calls it protection (9.2, 9.5). 9.3 ("her father protects her in childhood ... a woman is never fit for independence") is `1MXN`.
+- Inheritance among sons is `1MNN`; shares given to daughters or sisters are `P`, or `X` when they are smaller (9.118, a quarter share).
+- Lists of whose food a Brahmin may not eat are `1MRR` when the excluded group is women (menstruating, unchaste, without male relatives).
+
+**Reliability.** The second coder coded 128 passages from `data/coding/hindu_coder2_instructions.md`: 120 Manusmriti verses (60 rules that affect women, 25 other rules, 35 non-rules) and all 8 Gita verses. Pairs are in `data/coding/hindu_agreement.csv`.
+
+| Code position | n | κ |
+|---|---:|---:|
+| Is it a rule? | 128 | 0.88 |
+| Whose conduct it governs | 82 | 0.53 |
+| Effect on women | 82 | 0.72 |
+| Effect on men | 82 | 0.35 |
+
+Manu often says "he" or "one" without saying who is meant, so whose conduct a rule governs, and its effect on men, are soft. In the 82 rules both coders found, coder 1 had 30 restricting, 22 protecting and 6 mixed; coder 2 had 35, 16 and 5. The direction of the result holds; the number of protecting rules may be high. No codes were changed after the comparison.
 
 ## Unit
 

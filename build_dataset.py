@@ -216,9 +216,13 @@ def dehyphen(s):
     return re.sub(r"(\w)- (\w)", r"\1\2", re.sub(r"\s+", " ", s)).strip()
 
 
-def hinduism():
-    url = "https://archive.org/download/lawsofmanu00manuuoft/lawsofmanu00manuuoft_djvu.txt"
-    lines = fetch(url, "hinduism/manu_buhler_djvu.txt").splitlines()
+MANU_SCAN = ("https://archive.org/download/lawsofmanu00manuuoft/lawsofmanu00manuuoft_djvu.txt",
+             "hinduism/manu_buhler_djvu.txt")
+
+
+def hinduism(url=MANU_SCAN[0], cache_name=MANU_SCAN[1]):
+    """Verses of the Laws of Manu from one OCR scan of Bühler's translation."""
+    lines = fetch(url, cache_name).splitlines()
     start = next(i for i, l in enumerate(lines) if re.match(r"^Chapter\s+I\.", l))
     # drop running page headers ("52  LAWS  OF  MANU.  II, 12") and printer marks
     body = [l for l in lines[start:]
@@ -238,10 +242,13 @@ def hinduism():
         if not kept:
             continue  # footnote, not a verse
         p = " ".join(ln.strip() for ln in kept)
-        # OCR sometimes reads verse "1." as "i."
-        m = re.match(r"^(\d{1,3}|i)\.\s+(.*)", p)
+        # OCR misreads some verse numbers: "1." as "i.", "110." as "no.", "111." as "in."
+        m = re.match(r"^(\d{1,3}|i|no|in)\.\s+(.*)", p)
         if m:
-            n = 1 if m.group(1) == "i" else int(m.group(1))
+            n = {"i": 1, "no": 110, "in": 111}.get(m.group(1)) or int(m.group(1))
+            if m.group(1) in ("no", "in") and n != last + 1:
+                m = None  # an ordinary word, not a misread number
+        if m:
             text = m.group(2)
             if not text[:1].isalpha() and text[:1] not in "('\"":
                 continue  # footnote, not a verse
