@@ -4,6 +4,38 @@
 
 `tag_rules.py` reads `data/religious_texts.csv` and writes `data/rules_tagged.csv` (one row per unit) and `data/validation_sample.csv` (20 rows per in-scope religion for hand-checking). Every tag comes from a visible keyword pattern in the script. This is a **baseline**: its accuracy is measured below and isn't good enough yet to publish final numbers.
 
+## Full coverage of verses that mention women (11 December 2026)
+
+**This section replaces all earlier results.** The sections below describe the first version and are kept as a record.
+
+**What was wrong.** `tag_rules.py` decided which verses were read. It kept a verse only if it was worded like a command, and that skipped rules worded any other way: "Wives, submit yourselves" (Ephesians 5:22), "I suffer not a woman to teach" (1 Timothy 2:12), "Men are in charge of women" (Quran 4:34), the inheritance shares (Quran 4:11) and the bill of divorce (Deuteronomy 24:1). In a check of 149 well-known verses, 95 had never been read. The earlier agreement scores couldn't show this, because the second coder's sample was also drawn after the filter.
+
+**What changed**
+- `list_women_verses.py` lists every verse that mentions a woman in the Torah, New Testament and Quran (1,605 verses), however it is worded. Ten verses that carry on such a rule without naming women again, such as Titus 2:5, were added by hand.
+- Claude read and coded every one. Verses that had a code from the first version kept it unless a correction is listed below.
+- Christianity is the New Testament only, so the Torah's laws aren't counted twice. The rest of the Old Testament isn't covered.
+- The comparison of "men-only" and "women-only" rules is dropped, because rules that mention only men still haven't been read in full.
+- The main measure is the rules whose effect on women is `R`, `P` or `X`.
+
+**Fragments.** A verse that only sets the scene ("If any man take a wife, and hate her") is `0`. A law over several verses counts once for each verse that states part of it, so the Torah's long procedures (childbirth, the suspected wife, vows) add many `R` codes.
+
+**Reliability.** A separate Claude agent coded 225 verses from `data/coding/women_coder2_instructions.md`: for each text, 45 that coder 1 had called rules and 30 that coder 1 had called `0`. All 225 pairs are in `data/coding/women_agreement.csv`.
+
+| Code position | n | κ as first coded | κ after corrections |
+|---|---:|---:|---:|
+| Is it a rule? | 225 | 0.89 | 0.93 |
+| Whose conduct it governs | 123 | 0.83 | 0.83 |
+| Effect on women | 123 | 0.76 | 0.83 |
+| Effect on men | 123 | 0.68 | 0.73 |
+
+The "after" column flatters the coding, because the corrections came from looking at the disagreements. Quote the first column. Neither coder is a person or a scholar of these texts, and both are the same kind of AI, so they may share blind spots.
+
+**Corrections (21 verses).** Coder 1 had broken the written instructions in two ways, and these were fixed everywhere:
+- "Honour thy father and thy mother" and its parallels are general rules that mention a mother in passing: `1GPP` became `1GNN` (13 verses). The Quran's 31:14 and 46:15 single out the mother, so they became `1GPN`.
+- Declarations and promises aren't rules: Quran 33:4, 33:6, 33:31 and 58:2 became `0`. Quran 58:4 and Deuteronomy 22:18 don't mention an effect on women in their own words and became `1MNR`.
+
+**The Quran result is sensitive.** In the Quran sample, coder 1 first found 19 protecting, 15 restricting and 4 mixed rules, and coder 2 found 11, 15 and 8. Coder 2 more often called a rule mixed when it protects a woman within limits. The direction of the Quran result therefore depends on the coder. Coder 2's sample supports the direction of the New Testament result (19 restricting, 5 protecting) and, less strongly, the Torah result (16 and 11; coder 1's Torah sample was even, at 14 each).
+
 ## Unit
 
 One verse, rule or paragraph, except the Buddhist Pātimokkha. There, each rule spans several segments under a heading (e.g. "Expulsion 3: killing a human being") and is merged into one unit. Recitation formulas are labelled `liturgy` and are never rules.

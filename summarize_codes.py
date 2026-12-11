@@ -1,10 +1,12 @@
-"""Merge hand codes with the rule units and summarize them per religion.
+"""SUPERSEDED for results by summarize_women.py (see CODEBOOK.md): these codes
+cover only verses that passed the keyword filter, which missed many rules.
+
+Merge hand codes with the rule units and summarize them per religion.
 
 Usage:  python3 summarize_codes.py
 Input:  data/coding/to_code.csv, data/coding/codes_*.txt, data/rules_tagged.csv
 Output: data/coded_rules.csv      (one row per confirmed gender-relevant rule)
         data/results_summary.csv  (one row per religion / section)
-        data/chart_summary.csv    (same, with display labels for charts)
 
 Code format (see CODEBOOK.md, "Hand coding"): '0' = not a rule, otherwise
 4 characters: 1 + governs (M/W/B/G) + effect on women + effect on men
@@ -91,15 +93,7 @@ def main():
             s = summarize(g)
             print(f"{rel + (' / ' + sec if sec else ''):<30} " +
                   " ".join(f"{k}={v}" for k, v in s.items()))
-    # chart_summary.csv: same counts with display labels, read by the notebook and dashboard
-    names = {"Christianity": "Bible", "Islam": "Quran", "Judaism": "Torah"}
-    with (DATA / "chart_summary.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, ["label", "religion", "text_scope"] + fields[2:])
-        w.writeheader()
-        for rel, sec, g in groups:
-            label = f"{rel} · {sec or ('whole ' + names[rel] if rel == 'Christianity' else names[rel])}"
-            w.writerow({"label": label, "religion": rel, "text_scope": sec or "all", **summarize(g)})
-    print(f"{len(rows)} coded rules -> data/coded_rules.csv, data/results_summary.csv, data/chart_summary.csv")
+    print(f"{len(rows)} coded rules -> data/coded_rules.csv, data/results_summary.csv")
 
 
 if __name__ == "__main__":

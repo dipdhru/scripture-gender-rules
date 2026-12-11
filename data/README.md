@@ -30,8 +30,10 @@
 |---|---|---|
 | `rules_tagged.csv` | `tag_rules.py` | keyword tags for every verse |
 | `validation_sample.csv` | `tag_rules.py` | 20 verses per religion for hand-checking the tagger |
-| `coded_rules.csv` | `summarize_codes.py` | the 610 confirmed gender-relevant rules with their hand codes |
-| `results_summary.csv`, `chart_summary.csv` | `summarize_codes.py` | counts per text |
+| `coded_rules.csv` | `summarize_codes.py` | first version (superseded): 610 rules; the keyword filter missed many |
+| `results_summary.csv` | `summarize_codes.py` | first version's counts per text (superseded) |
+| `women_rules.csv` | `summarize_women.py` | current results: every rule found in verses that mention women |
+| `chart_summary.csv` | `summarize_women.py` | current counts per text, used by the charts page and notebook |
 | `features.csv` | `v1.ipynb` | one row per verse: `text_clean`, labels (`candidate`, `gendered_rule`, `governs`, effects) and features (`n_words`, `female_terms`, `male_terms`, `thou_ye`, `modal_shall`, `modal_must_may`, `if_case`, `position`, `tagger_rule`). About 20 MB, so not committed; re-run the notebook to rebuild it. Note that `tagger_rule`, `female_terms` and `male_terms` were used to choose the candidates, so they leak the label. |
 
 ## Known limitations

@@ -1,8 +1,8 @@
 # Gendered rules in scripture
 
-> **These counts are being revised (11 December 2026).** The keyword filter that chose which verses to read missed many important ones, including Ephesians 5:22, 1 Timothy 2:12, Quran 4:11 and 4:34, and Deuteronomy 24:1. Please don't rely on or quote the results here, in `explainer.ipynb` or on the charts page until this notice is gone.
+> **Corrected on 11 December 2026.** Earlier results here came from a keyword filter that missed more than half of the rules about women, including Ephesians 5:22, Quran 4:11 and 4:34, and Deuteronomy 24:1. They have been withdrawn and replaced. Please don't quote numbers from earlier versions.
 
-How many rules does each religion's core text make that apply specifically to men or to women, and do those rules restrict or protect? This project collects one core text per religion, finds the gender-relevant rules, codes each one by hand, and checks the coding with an independent second coder.
+Which rules in the Torah, the New Testament and the Quran affect women? Do they restrict or protect, and who is told what to do? This project reads every verse that mentions a woman, codes the rules with AI, and checks the coding with a second, separate AI coder.
 
 **Current scope: the three Abrahamic scriptures (Bible, Quran, Torah).** Sikhism, Hinduism and Buddhism are being re-sourced and Jainism is paused; see [`ROADMAP.md`](ROADMAP.md). Their readers and hand codes are kept in the repo, but they are not built or counted. The in-scope list lives in [`scope.py`](scope.py).
 
@@ -20,20 +20,22 @@ How many rules does each religion's core text make that apply specifically to me
 
 ## Results
 
-Confirmed rules that mention a gender, coded by whose conduct they govern:
+An AI read every verse that mentions a woman in the Torah, New Testament and Quran, and coded the rules. These are the rules that affect women:
 
-| Text | Rules | Only women | Only men | Both, named | Everyone | Restricts women | Protects women |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Christianity · Old Testament | 263 | 23 | 86 | 13 | 141 | 49 | 35 |
-| Christianity · New Testament | 60 | 6 | 6 | 5 | 43 | 9 | 11 |
-| Judaism · Torah | 243 | 23 | 77 | 16 | 127 | 46 | 32 |
-| Islam · Quran | 44 | 7 | 16 | 6 | 15 | 10 | 17 |
+| Text | Verses read | Rules that affect women | Restrict | Mixed | Protect |
+|---|---:|---:|---:|---:|---:|
+| Torah | 721 | 132 | 81 | 11 | 40 |
+| New Testament | 586 | 64 | 35 | 15 | 14 |
+| Quran | 308 | 73 | 25 | 9 | 39 |
 
-- **The Torah and the Old Testament** mostly address men, including many rules about women (whom a man may marry, how he must treat his wife).
-- **The New Testament** has far fewer gendered rules, and most of them apply to everyone.
-- **The Quran and the New Testament** have more rules that protect women than rules that restrict them (17 vs 10 and 11 vs 9). The New Testament difference is only two rules, so it could change with a few coding decisions.
+- **The Torah and the New Testament** have more rules that restrict women than rules that protect them. The second coder's sample points the same way: 16 restricting and 11 protecting in the Torah, 19 and 5 in the New Testament.
+- **The Quran's balance is uncertain.** The main coding finds more protecting rules, but the second coder didn't: in the sample, before corrections, the first coder found 19 protecting and 15 restricting, the second 11 and 15.
+- **Many rules about women are instructions to men**, most of all in the Quran (31 of 73), such as how to treat a wife during a divorce.
+- The Torah is also the first five books of the Christian Old Testament, so its laws are counted once, under Torah. The rest of the Old Testament isn't covered.
 
-**Reliability.** An independent second coder coded a stratified sample of rules; 95 of them come from the three in-scope texts. On those, Cohen's κ was 0.93 for "is it a rule", 0.88 for "whose conduct it governs", 0.88 for effect on women and 0.80 for effect on men. Details and the remaining judgement calls are in [`CODEBOOK.md`](CODEBOOK.md).
+These are counts from one older English translation of each text. No religious scholar has reviewed the coding, and the numbers don't rank religions.
+
+**Reliability.** A second AI coder, with no access to the first codes, coded 225 of these verses. Cohen's κ was 0.89 for "is it a rule", 0.83 for "whose conduct it governs", 0.76 for effect on women and 0.68 for effect on men. Details are in [`CODEBOOK.md`](CODEBOOK.md).
 
 ## How to run
 
@@ -52,11 +54,15 @@ python3 tag_rules.py          # keyword filter -> data/rules_tagged.csv
 ```
 
 ```bash
-python3 summarize_codes.py    # merge hand codes -> data/coded_rules.csv, data/results_summary.csv
+python3 list_women_verses.py  # every verse that mentions a woman -> data/coding/women_verses.csv
 ```
 
 ```bash
-python3 compare_coders.py data/coding/coder2_codes.txt   # inter-coder agreement
+python3 summarize_women.py data/coding/women_coder2_codes.txt   # results and agreement
+```
+
+```bash
+python3 build_page.py         # rebuild the charts page
 ```
 
 ```bash
@@ -86,6 +92,10 @@ jupyter notebook v1.ipynb          # validity checks, preprocessing, features ->
 | `data/results_summary.csv`, `data/chart_summary.csv` | Counts per text (the second has chart labels) |
 | `data/features.csv` | One row per verse with clean text, labels and features (written by `v1.ipynb`, not committed) |
 | `charts/index.html` | Source of the charts page |
+| `list_women_verses.py` | Lists every verse that mentions a woman in the three texts |
+| `summarize_women.py` | Current results, and agreement between the two coders |
+| `data/coding/women_codes.csv` | One code per listed verse (`0` = not a rule) |
+| `data/women_rules.csv` | The rules found, with their codes in words |
 | `build_page.py` | Builds the public charts page, `docs/index.html`, from `charts/index.html` and `data/chart_summary.csv` |
 
 ## Limitations
