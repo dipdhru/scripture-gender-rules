@@ -27,7 +27,7 @@ Confirmed rules that mention a gender, coded by whose conduct they govern:
 
 - **The Torah and the Old Testament** mostly address men, including many rules about women (whom a man may marry, how he must treat his wife).
 - **The New Testament** has far fewer gendered rules, and most of them apply to everyone.
-- **The Quran** is the one text where rules that protect women outnumber rules that restrict them.
+- **The Quran and the New Testament** have more rules that protect women than rules that restrict them (17 vs 10 and 11 vs 9). The New Testament difference is only two rules, so it could change with a few coding decisions.
 
 **Reliability.** An independent second coder coded a stratified sample of rules; 95 of them come from the three in-scope texts. On those, Cohen's κ was 0.93 for "is it a rule", 0.88 for "whose conduct it governs", 0.88 for effect on women and 0.80 for effect on men. Details and the remaining judgement calls are in [`CODEBOOK.md`](CODEBOOK.md).
 
