@@ -4,7 +4,9 @@
 
 Which rules in the Torah, the New Testament and the Quran affect women? Do they restrict or protect, and who is told what to do? This project reads every verse that mentions a woman, codes the rules with AI, and checks the coding with a second, separate AI coder.
 
-**Current scope: the three Abrahamic scriptures (Bible, Quran, Torah).** Sikhism, Hinduism and Buddhism are being re-sourced and Jainism is paused; see [`ROADMAP.md`](ROADMAP.md). Their readers and hand codes are kept in the repo, but they are not built or counted. The in-scope list lives in [`scope.py`](scope.py).
+**This is a study in progress, not a comment on any religion.** It isn't a criticism of Judaism, Christianity or Islam. These three come first only because their texts are available online as clean, numbered data. Hindu, Buddhist, Jain and Sikh scriptures are planned next and will be studied with the same method.
+
+**Current scope: the three Abrahamic scriptures (Bible, Quran, Torah).** Sikhism, Hinduism and Buddhism are being re-sourced, and Jainism follows after them; see [`ROADMAP.md`](ROADMAP.md). Their readers and hand codes are kept in the repo, but they are not built or counted. The in-scope list lives in [`scope.py`](scope.py).
 
 **Start with [`explainer.ipynb`](explainer.ipynb)**, a step-by-step walkthrough with charts. [`docs/how_the_data_works.html`](docs/how_the_data_works.html) explains in plain language how the texts are collected, combined and checked. [`v1.ipynb`](v1.ipynb) holds the data-validity checks, preprocessing and feature engineering.
 

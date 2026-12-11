@@ -23,8 +23,8 @@ Hinduism has no single canonical book, so each text is reported as its own entry
 - Replace the monastic rule codes (Pātimokkha / Vinaya) with the **Suttas** (discourses), e.g. from SuttaCentral.
 - To do: decide which collections (Dīgha, Majjhima, Saṃyutta, Aṅguttara Nikāya).
 
-### Jainism (paused)
-- The Ākārāṅga Sūtra data stays in the repo but is paused. Revisit after the above.
+### Jainism (after the three above)
+- The Ākārāṅga Sūtra data stays in the repo. Planned once the traditions above are added.
 
 ## When a tradition comes back into scope
 1. Add or update its reader in `build_dataset.py`.

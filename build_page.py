@@ -68,6 +68,9 @@ PAGE = """<!DOCTYPE html>
   main .gr-table th { white-space: normal; vertical-align: bottom; }
   .site-note { max-width: 72ch; margin: 0; padding: 12px 16px; border: 1px solid var(--color-border-line);
                border-radius: var(--cds-radius); color: var(--color-fg-muted); font-size: .9375rem; }
+  .site-note p { margin: 0; }
+  .site-note p + p { margin-top: 10px; }
+  .site-note strong { color: var(--color-fg); }
   .site-links { margin: 32px 0 0; padding-top: 18px; border-top: 1px solid var(--color-border-line);
                 display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9375rem; }
 </style>
@@ -114,8 +117,14 @@ const dash = (() => {
 NOTE = """<noscript><p class="site-note">The charts on this page need JavaScript. The same numbers are in the
 <a href="@REPO@#results">project README</a>.</p></noscript>"""
 
-CAVEAT = """<p class="site-note">These are counts from one older English translation of each text. An AI did
-the coding and no religious scholar has reviewed it. The numbers describe the texts; they don't rank religions.</p>"""
+CAVEAT = """<div class="site-note">
+    <p><strong>This is a study in progress, not a comment on any religion.</strong> It isn't a criticism of Judaism,
+    Christianity or Islam. These three come first only because their texts are available online as clean, numbered data.
+    Hindu, Buddhist, Jain and Sikh scriptures are <a href="@REPO@/blob/main/ROADMAP.md">planned next</a> and will be
+    studied with the same method.</p>
+    <p>These are counts from one older English translation of each text. An AI did the coding and no religious scholar
+    has reviewed it. The numbers describe the texts; they don't rank religions.</p>
+  </div>"""
 
 
 def main():
