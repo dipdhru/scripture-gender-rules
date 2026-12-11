@@ -6,7 +6,7 @@ How many rules does each religion's core text make that apply specifically to me
 
 **Start with [`explainer.ipynb`](explainer.ipynb)**, a step-by-step walkthrough with charts. [`docs/how_the_data_works.html`](docs/how_the_data_works.html) explains in plain language how the texts are collected, combined and checked. [`v1.ipynb`](v1.ipynb) holds the data-validity checks, preprocessing and feature engineering.
 
-**Interactive dashboard:** [Gendered Rules in Scripture](https://claude.ai/artifact/WwmVs17STPmURrGxaPgYAy) (needs a Claude sign-in; the charts in `explainer.ipynb` don't).
+**See the charts online:** [dipdhru.github.io/scripture-gender-rules](https://dipdhru.github.io/scripture-gender-rules/)
 
 ## Texts
 
@@ -83,7 +83,8 @@ jupyter notebook v1.ipynb          # validity checks, preprocessing, features ->
 | `data/coded_rules.csv` | The 610 confirmed gender-relevant rules (in-scope religions) with their codes |
 | `data/results_summary.csv`, `data/chart_summary.csv` | Counts per text (the second has chart labels) |
 | `data/features.csv` | One row per verse with clean text, labels and features (written by `v1.ipynb`, not committed) |
-| `charts/index.html` | Source of the online dashboard page |
+| `charts/index.html` | Source of the charts page |
+| `build_page.py` | Builds the public charts page, `docs/index.html`, from `charts/index.html` and `data/chart_summary.csv` |
 
 ## Limitations
 

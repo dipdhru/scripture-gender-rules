@@ -99,9 +99,10 @@
     <summary>How these numbers were made</summary>
     <dl>
       <dt>Texts</dt><dd>One core rule text per religion, in public-domain English translations from 1611 to 1930. Hadith, Talmud and later legal traditions are not included. Other religions are planned (see ROADMAP.md).</dd>
-      <dt>Rule</dt><dd>A unit that commands, forbids, permits or penalizes a behaviour. Narrative, prophecy, prayers and one character's personal orders were excluded by hand.</dd>
-      <dt>Coding</dt><dd>Every gender-relevant rule was read and coded by one coder.</dd>
-      <dt>Reliability</dt><dd>An independent second coder coded 95 of these rules blind. Cohen's κ: 0.93 for "is it a rule", 0.88 for whose conduct it governs, 0.88 for effect on women, 0.80 for effect on men.</dd>
+      <dt>Rule</dt><dd>A unit that commands, forbids, permits or penalizes a behaviour. Narrative, prophecy, prayers and one character's personal orders were excluded during coding.</dd>
+      <dt>Coding</dt><dd>A keyword filter picked out verses that look like rules and mention a gender. An AI (Claude) then read and coded each one.</dd>
+      <dt>Reliability</dt><dd>A second AI coder, working separately, coded a sample of 95 of these verses without seeing the first codes. Cohen's κ: 0.93 for "is it a rule", 0.88 for whose conduct it governs, 0.88 for effect on women, 0.80 for effect on men.</dd>
+      <dt>Overlap</dt><dd>The Torah is also the first five books of the Old Testament, so many of the same laws are counted in both rows.</dd>
       <dt>Not counted</dt><dd>Rules that name no gender. In the Bible, Torah and Quran these are most rules, and they are written with "he" as the default.</dd>
     </dl>
   </details>
@@ -221,17 +222,22 @@
     f.svg.attr('viewBox', `0 0 ${f.W} ${H}`).attr('height', H);
     const valW = textWidth(f.svg, ['000']) + 8;
     const x0 = f.left, x1 = f.W;
-    const mid = x0 + (x1 - x0) / 2;
-    const half = (x1 - x0) / 2 - valW;
-    const max = d3.max(rows, (r) => Math.max(num(r, 'women_only'), num(r, 'men_only')));
-    const x = d3.scaleLinear([0, max], [0, half]);
+    // one scale for both sides; the center sits where the longest bar on each side fits
+    const maxW = d3.max(rows, (r) => num(r, 'women_only')), maxM = d3.max(rows, (r) => num(r, 'men_only'));
+    const headW = textWidth(f.svg, ['← Only women']) + 8;
+    const left = Math.max(headW, valW + (x1 - x0 - 2 * valW) * maxW / (maxW + maxM));
+    const mid = x0 + left;
+    const unit = Math.min((left - valW) / maxW, (x1 - mid - valW) / maxM);
+    const x = (n) => n * unit;
     const g = f.svg.append('g');
     g.append('text').attr('x', mid - 6).attr('y', 12).attr('text-anchor', 'end').style('fill', 'var(--color-fg-muted)').text('← Only women');
     g.append('text').attr('x', mid + 6).attr('y', 12).style('fill', 'var(--color-fg-muted)').text('Only men →');
-    g.append('line').attr('x1', mid).attr('x2', mid).attr('y1', top - 4).attr('y2', H)
-      .style('stroke', 'var(--cds-chart-axis)').style('stroke-width', 1);
     rowLabels(g, f, rows, top);
     const by = (i) => top + i * f.rowH + (f.stacked ? 20 : (f.rowH - barH) / 2);
+    // center line, drawn beside the bars only so it never crosses a label
+    g.selectAll('line').data(rows).join('line').attr('x1', mid).attr('x2', mid)
+      .attr('y1', (r, i) => by(i) - 3).attr('y2', (r, i) => by(i) + barH + 3)
+      .style('stroke', 'var(--cds-chart-axis)').style('stroke-width', 1);
     const tip = tooltip(el);
     const rowG = g.selectAll('g.row').data(rows).join('g').attr('class', 'row');
     rowG.append('rect').attr('x', (r) => mid - 1 - x(num(r, 'women_only'))).attr('y', (r, i) => by(i))
